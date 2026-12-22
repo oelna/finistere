@@ -6,13 +6,13 @@
 	<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f1">
 	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#192220">
 	<title>Plou! — A geography game in Brittany</title>
-	<meta name="description" content="A geography game about the towns of northwestern Finistère, Brittany. Eight guesses per round, 25 towns to discover.">
+	<meta name="description" content="A geography game about the towns of northwestern Finistère, Brittany. Eight guesses per round, 36 towns and villages to discover.">
 	<link rel="canonical" href="https://oelna.github.io/finistere/">
 
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Plou!">
 	<meta property="og:title" content="Plou! — A geography game in Brittany">
-	<meta property="og:description" content="A geography game about the towns of northwestern Finistère, Brittany. Eight guesses per round, 25 towns to discover.">
+	<meta property="og:description" content="A geography game about the towns of northwestern Finistère, Brittany. Eight guesses per round, 36 towns and villages to discover.">
 	<meta property="og:url" content="https://oelna.github.io/finistere/">
 	<meta property="og:image" content="https://oelna.github.io/finistere/preview.jpg">
 	<meta property="og:image:type" content="image/jpeg">
@@ -22,7 +22,7 @@
 
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Plou! — A geography game in Brittany">
-	<meta name="twitter:description" content="A geography game about the towns of northwestern Finistère, Brittany. Eight guesses per round, 25 towns to discover.">
+	<meta name="twitter:description" content="A geography game about the towns of northwestern Finistère, Brittany. Eight guesses per round, 36 towns and villages to discover.">
 	<meta name="twitter:image" content="https://oelna.github.io/finistere/preview.jpg">
 	<meta name="twitter:image:alt" content="Plou! geography game with an unlabeled map of northwestern Finistère and two connected location markers.">
 	<style>
@@ -1783,17 +1783,18 @@
 
 		<details class="info">
 			<summary>How to play &amp; map sources</summary>
-			<p>Eight different towns are selected at random from a collection of 25.
+			<p>Eight different towns and villages are selected at random from a collection of 36.
 				Place your marker as close to each town centre as you can, then confirm it.
 				The distances are revealed after the eighth guess.</p>
-			<p>The answer points are the official town-hall locations, not the geographic centres of the municipalities.
+			<p>Answer points are the official town-hall locations for communes and mapped locality centres for villages.
 				Errors are measured as straight-line great-circle distances, not driving distances.</p>
 			<p>Distance indicators: green up to 2 km, orange over 2 km and up to 5 km, red over 5 km.
 				Click the No. or Distance table headings to sort the results.</p>
 			<p>Keyboard: focus the map, use the arrow keys to position the marker
 				(hold Shift for larger steps), then press Enter to confirm.</p>
-			<p>Town coordinates and geographic outlines:
+			<p>Commune coordinates and geographic outlines:
 				<a href="https://geo.api.gouv.fr/" target="_blank" rel="noopener">French government API Géo</a>.
+				Village coordinates: <a href="https://www.data.gouv.fr/dataservices/api-geoplateforme-geocodage" target="_blank" rel="noopener">IGN Géoplateforme</a>.
 				Roads:
 				<a href="https://geoservices.ign.fr/bdtopo" target="_blank" rel="noopener">IGN BD TOPO®</a>,
 				generalized for this map. Data retrieved 22 December 2026.
@@ -1840,20 +1841,26 @@
 	<script>
 		"use strict";
 
-		// Coordinates in WGS84, from the official API Géo "mairie" field.
-		// The town hall provides a reproducible reference point in each town.
+		// Coordinates in WGS84. Communes use the official API Géo "mairie" field;
+		// villages use IGN Géoplateforme points classified as "lieu-dit habité".
 		const towns = [
+			{ name: "Argenton", lat: 48.5239, lon: -4.7565 },
+			{ name: "Brélès", lat: 48.4778, lon: -4.7135 },
 			{ name: "Brest", lat: 48.3913, lon: -4.4850 },
 			{ name: "Kerlouan", lat: 48.6443, lon: -4.3673 },
 			{ name: "Kernilis", lat: 48.5711, lon: -4.4199 },
+			{ name: "Kersaint", lat: 48.5487, lon: -4.7078 },
 			{ name: "Lampaul-Plouarzel", lat: 48.4485, lon: -4.7621 },
 			{ name: "Lampaul-Ploudalmézeau", lat: 48.5614, lon: -4.6558 },
-			{ name: "Landunvez", lat: 48.5327, lon: -4.7261 },
 			{ name: "Landéda", lat: 48.5869, lon: -4.5742 },
+			{ name: "Landunvez", lat: 48.5327, lon: -4.7261 },
 			{ name: "Lanildut", lat: 48.4734, lon: -4.7496 },
 			{ name: "Lannilis", lat: 48.5698, lon: -4.5195 },
+			{ name: "Lanrivoaré", lat: 48.4740, lon: -4.6387 },
 			{ name: "Le Conquet", lat: 48.3604, lon: -4.7709 },
 			{ name: "Locmaria-Plouzané", lat: 48.3749, lon: -4.6437 },
+			{ name: "Melon", lat: 48.4849, lon: -4.7706 },
+			{ name: "Meneham", lat: 48.6671, lon: -4.3717 },
 			{ name: "Milizac-Guipronvel", lat: 48.4910, lon: -4.5743 },
 			{ name: "Plabennec", lat: 48.5020, lon: -4.4244 },
 			{ name: "Plouarzel", lat: 48.4334, lon: -4.7326 },
@@ -1866,8 +1873,13 @@
 			{ name: "Plouvien", lat: 48.5298, lon: -4.4514 },
 			{ name: "Plouzané", lat: 48.3803, lon: -4.6012 },
 			{ name: "Porspoder", lat: 48.5089, lon: -4.7659 },
+			{ name: "Portsall", lat: 48.5575, lon: -4.6987 },
 			{ name: "Saint-Pabu", lat: 48.5659, lon: -4.6027 },
-			{ name: "Saint-Renan", lat: 48.4341, lon: -4.6215 }
+			{ name: "Saint-Renan", lat: 48.4341, lon: -4.6215 },
+			{ name: "Trébabu", lat: 48.3707, lon: -4.7352 },
+			{ name: "Tréglonou", lat: 48.5505, lon: -4.5395 },
+			{ name: "Trémazan", lat: 48.5551, lon: -4.7178 },
+			{ name: "Trézien", lat: 48.4243, lon: -4.7695 }
 		];
 
 		const ROUND_SIZE = 8;
